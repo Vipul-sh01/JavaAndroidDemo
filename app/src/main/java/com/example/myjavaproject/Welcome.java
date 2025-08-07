@@ -1,52 +1,38 @@
 package com.example.myjavaproject;
-
+import android.content.Intent;
 import android.os.Bundle;
-
-import com.google.android.material.snackbar.Snackbar;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.view.View;
-
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-
-import com.example.myjavaproject.databinding.ActivityWelcomeBinding;
-
-public class Welcome extends AppCompatActivity {
-
-    private AppBarConfiguration appBarConfiguration;
-    private ActivityWelcomeBinding binding;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+public class Welcome extends AppCompatActivity{
+    EditText editTextName, editTextEmail, editTextPassword, textSum;
+    Button buttonRegister;
+    protected void onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_register);
 
-        binding = ActivityWelcomeBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
+        editTextName = findViewById(R.id.editTextName);
+        editTextEmail = findViewById(R.id.editTextEmail);
+        editTextPassword = findViewById(R.id.editTextPassword);
+        buttonRegister = findViewById(R.id.buttonRegister);
 
-        setSupportActionBar(binding.toolbar);
+        buttonRegister.setOnClickListener(v ->{
+            String name = editTextName.getText().toString().trim();
+            String email = editTextEmail.getText().toString().trim();
+            String password = editTextPassword.getText().toString().trim();
 
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_welcome);
-        appBarConfiguration = new AppBarConfiguration.Builder(navController.getGraph()).build();
-        NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-
-        binding.fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                        .setAnchorView(R.id.fab)
-                        .setAction("Action", null).show();
+            if(name.isEmpty() || email.isEmpty() || password.isEmpty()){
+                Toast.makeText(this, "Please fill all detail", Toast.LENGTH_SHORT).show();
+            }
+            else {
+                Toast.makeText(this, "Vipul", Toast.LENGTH_SHORT).show();
             }
         });
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_welcome);
-        return NavigationUI.navigateUp(navController, appBarConfiguration)
-                || super.onSupportNavigateUp();
     }
 }
