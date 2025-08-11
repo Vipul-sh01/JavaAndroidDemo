@@ -67,6 +67,7 @@ public class RegisterActivity extends AppCompatActivity {
         Log.d("Lifecycle", "onRestart called");
     }
 
+
     @Override
     protected void onDestroy() {
         super.onDestroy();

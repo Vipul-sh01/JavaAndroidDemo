@@ -10,6 +10,11 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:src="@drawable/icon_20"/>
+
         <TextView
             android:id="@+id/registerTitle"
             android:layout_width="wrap_content"
